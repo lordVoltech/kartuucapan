@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            cursor: pointer;
+            perspective: 800px;
+        }
+
+        .gift-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease-in-out;
+            transform: rotateX(0deg);
+        }
+
+        /* Kelas untuk animasi pembukaan */
+        .gift-box.open {
+            transform: rotateX(20deg);
+        }
+
+        .box-bottom, .box-top {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #f67280;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid #e05e6b;
+        }
+
+        .box-top {
+            transform: translateZ(50px);
+        }
+
+        /* Pita */
+        .ribbon-vertical, .ribbon-horizontal {
+            position: absolute;
+            background-color: #c04859;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        .ribbon-vertical {
+            width: 40px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .ribbon-horizontal {
+            width: 100%;
+            height: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Bagian atas pita (busur) */
+        .ribbon-bow {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            transition: transform 1s ease-in-out;
+        }
+
+        .gift-box.open .ribbon-bow {
+            transform: translateX(-50%) translateY(-100px);
+        }
+
+        /* Busur pita */
+        .bow-left, .bow-right {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #c04859;
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+        .bow-left {
+            left: -20px;
+            transform: rotate(-45deg);
+        }
+
+        /* Kartu ucapan */
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotateX(90deg);
+            width: 250px;
+            height: 150px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+        }
+
+        .gift-box.open .card {
+            transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+            opacity: 1;
+        }
+
+        .card-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4a4a4a;
+        }
+
+        /* Teks petunjuk */
+        .instructions {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: #c04859;
+            font-size: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="container">
+        <div id="giftBox" class="gift-box">
+            <!-- Tutup kotak -->
+            <div class="box-top">
+                <div class="ribbon-vertical"></div>
+                <div class="ribbon-horizontal"></div>
+                <div class="ribbon-bow">
+                    <div class="bow-left"></div>
+                    <div class="bow-right"></div>
+                </div>
+            </div>
+            <!-- Bagian bawah kotak -->
+            <div class="box-bottom"></div>
+        </div>
+        <!-- Kartu ucapan yang tersembunyi -->
+        <div id="card" class="card">
+            <span class="card-text">I love you more</span>
+        </div>
+        <!-- Instruksi -->
+        <div id="instructions" class="instructions">
+            Ketuk atau klik untuk membuka!
+        </div>
+    </div>
+
+    <script>
+        // Mendapatkan elemen HTML berdasarkan ID
+        const giftBox = document.getElementById('giftBox');
+        const instructions = document.getElementById('instructions');
+        const card = document.getElementById('card');
+
+        // Menambahkan event listener untuk klik (mouse) dan sentuhan (mobile)
+        giftBox.addEventListener('click', openGiftBox);
+        giftBox.addEventListener('touchend', openGiftBox);
+
+        // Fungsi untuk membuka kotak hadiah
+        function openGiftBox(event) {
+            // Mencegah perilaku default sentuhan (agar tidak ada masalah pada sentuhan ganda)
+            event.preventDefault();
+
+            // Memeriksa apakah kotak sudah terbuka
+            if (!giftBox.classList.contains('open')) {
+                // Menambahkan kelas 'open' untuk memicu animasi CSS
+                giftBox.classList.add('open');
+                
+                // Menghilangkan instruksi setelah kotak dibuka
+                instructions.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
